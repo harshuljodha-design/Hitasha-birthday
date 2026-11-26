@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hitasha's Magical Birthday Universe ♡</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM & DREAMY ANIMATIONS
+       Pastel pink (#ffd6e7 / #ffb3d1), lavender (#e6d6ff), baby blue (#d6ecff),
+       soft purple (#c8b6ff), warm cream (#fffaf5), golden accents (#ffd166 / #ffdf85)
+    ===================================================================== */
+    :root {
+      --pink: #ffd6e7;
+      --pink-mid: #ffb3d1;
+      --lavender: #e6d6ff;
+      --baby-blue: #d6ecff;
+      --soft-purple: #c8b6ff;
+      --cream: #fffaf5;
+      --gold: #ffd166;
+      --gold-bright: #ffdf85;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #1d0f3d 0%, #371b68 35%, #652d85 70%, #b36298 100%);
+      color: var(--cream);
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+    }
+
+    .font-poetic {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Fullscreen ambient particles & celebration burst canvases */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #burst-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Glass surfaces */
+    .glass-panel {
+      background: rgba(255, 250, 245, 0.13);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 14px 42px rgba(20, 8, 46, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .glass-cream {
+      background: rgba(255, 250, 245, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: #29144d;
+      box-shadow: 0 16px 38px rgba(32, 13, 68, 0.24);
+    }
+
+    /* Glowing HITASHA typography */
+    .hitasha-glow {
+      background: linear-gradient(90deg, #fffaf5 0%, #ffd6e7 25%, #ffdf85 50%, #e6d6ff 75%, #fffaf5 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerName 4.8s ease-in-out infinite, floatSlow 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255, 223, 133, 0.6)) drop-shadow(0 0 36px rgba(255, 179, 209, 0.5));
+    }
+
+    @keyframes shimmerName {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(255, 209, 102, 0.55), 0 0 44px rgba(255, 179, 209, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(255, 223, 133, 0.88), 0 0 64px rgba(255, 179, 209, 0.72);
+        transform: scale(1.03);
+      }
+    }
+
+    .magic-btn {
+      background: linear-gradient(135deg, #ffb3d1 0%, #e6d6ff 48%, #ffd166 100%);
+      color: #221040;
+      font-weight: 700;
+      animation: glowPulse 3.2s ease-in-out infinite;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .magic-btn:hover {
+      filter: brightness(1.08);
+      transform: scale(1.04);
+    }
+
+    .magic-btn:active {
+      transform: scale(0.96);
+    }
+
+    .continue-btn {
+      background: linear-gradient(135deg, #ffd166 0%, #ffd6e7 55%, #d6ecff 100%);
+      color: #231142;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(255, 209, 102, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 34px rgba(255, 214, 231, 0.65);
+    }
+
+    .continue-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Scroll-triggered entrance animations */
+    .journey-chapter {
+      opacity: 0;
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .journey-chapter.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cloud drift & butterfly wing animations */
+    .cloud-drift {
+      animation: cloudDriftAnim 26s ease-in-out infinite;
+    }
+    @keyframes cloudDriftAnim {
+      0%, 100% { transform: translateX(-14px); }
+      50% { transform: translateX(16px); }
+    }
+
+    .wing-left {
+      transform-origin: right center;
+      animation: wingFlapL 0.32s ease-in-out infinite alternate;
+    }
+    .wing-right {
+      transform-origin: left center;
+      animation: wingFlapR 0.32s ease-in-out infinite alternate;
+    }
+    @keyframes wingFlapL {
+      0% { transform: rotateY(0deg) rotateZ(-5deg); }
+      100% { transform: rotateY(65deg) rotateZ(4deg); }
+    }
+    @keyframes wingFlapR {
+      0% { transform: rotateY(0deg) rotateZ(5deg); }
+      100% { transform: rotateY(-65deg) rotateZ(-4deg); }
+    }
+
+    /* Envelope flap opening */
+    #opening-envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-opened #opening-envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    /* Candle flame */
+    .candle-flame {
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at 50% 80%, #fffaf5 12%, #ffdf85 50%, #ff7b00 88%, transparent 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px #ffd166, 0 0 28px #ff9e00;
+      transform-origin: bottom center;
+      animation: candleFlicker 0.22s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame.extinguished {
+      opacity: 0;
+      transform: scale(0.1) translateY(-10px);
+    }
+
+    @keyframes candleFlicker {
+      0% { transform: scaleX(0.94) scaleY(1.04) rotate(-3deg); }
+      100% { transform: scaleX(1.06) scaleY(0.96) rotate(4deg); }
+    }
+
+    /* Whole cake -> cut cake slice separation */
+    .cake-main-body {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cake-separated-slice {
+      opacity: 0;
+      transform: translate(0px, 0px) rotate(0deg) scale(0.88);
+      transition: opacity 0.75s ease 0.2s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .cake-is-cut .cake-main-body {
+      transform: translateX(-14px);
+    }
+    .cake-is-cut .cake-separated-slice {
+      opacity: 1;
+      transform: translate(34px, 6px) rotate(7deg) scale(1);
+    }
+
+    /* 3D flip cards */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .card-flipped .transform-style-3d {
+      transform: rotateY(180deg);
+    }
+
+    /* Rising balloons */
+    .celebration-balloon {
+      animation: balloonRise var(--bdur, 7s) ease-in infinite;
+    }
+    @keyframes balloonRise {
+      0% { transform: translateY(105%) translateX(0) rotate(-3deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translateY(40%) translateX(16px) rotate(4deg); }
+      88% { opacity: 0.92; }
+      100% { transform: translateY(-25%) translateX(-14px) rotate(-3deg); opacity: 0; }
+    }
+
+    /* Equalizer bars for live music indicator */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: #ffdf85;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.3s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       AMBIENT SKY & CELEBRATION BURST CANVASES
+  ===================================================================== -->
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="burst-canvas"></canvas>
+
+  <!-- =====================================================================
+       FLOATING TOAST MESSAGE
+  ===================================================================== -->
+  <div id="magic-toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3 w-[90%] max-w-md">
+    <div class="glass-cream rounded-2xl px-4 py-3 text-center border-2 border-[#ffd166]">
+      <p id="magic-toast-text" class="font-poetic text-lg sm:text-xl font-semibold text-[#29144d]"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING MUSIC CONTROL PILL (PLAY/PAUSE, MUTE, LIVE INDICATOR)
+  ===================================================================== -->
+  <div id="music-control-pill" class="fixed bottom-4 right-3 sm:bottom-6 sm:right-5 z-40 flex items-center gap-2 glass-panel rounded-full px-3 py-2 shadow-2xl">
+    <button id="music-play-btn" type="button" aria-label="Play or Pause Music" class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#ffb3d1] to-[#ffd166] text-[#221040] flex items-center justify-center font-bold shadow hover:scale-105 active:scale-95 transition">
+      <span id="music-play-glyph">▶</span>
+    </button>
+
+    <button id="music-mute-btn" type="button" aria-label="Mute or Unmute Audio" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-[#fffaf5] flex items-center justify-center text-sm transition">
+      <span id="music-mute-glyph">🔊</span>
+    </button>
+
+    <div class="flex flex-col pr-1 leading-tight">
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-semibold text-[#ffd6e7]">Fairytale Piano</span>
+        <span id="music-eq" class="flex items-end gap-[2px] h-4">
+          <span class="eq-bar h-[5px]"></span>
+          <span class="eq-bar h-[8px]"></span>
+          <span class="eq-bar h-[5px]"></span>
+        </span>
+      </div>
+      <span id="music-state-label" class="text-[10px] text-[#fffaf5]/75">Tap to begin</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TOP JOURNEY PROGRESS INDICATOR & OPTIONAL QUICK-JUMP DRAWER
+  ===================================================================== -->
+  <header class="sticky top-0 z-30 w-full glass-panel border-b border-white/20">
+    <!-- Progress Bar Track -->
+    <div class="w-full h-1.5 bg-white/10 overflow-hidden">
+      <div id="journey-progress-fill" class="h-full w-[14%] bg-gradient-to-r from-[#ffb3d1] via-[#e6d6ff] to-[#ffd166] transition-all duration-300"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-[#ffd166] text-sm">♡</span>
+        <span id="journey-chapter-indicator" class="font-display text-xs sm:text-sm font-bold text-[#fffaf5] tracking-wide">
+          Chapter 1 of 7 • Magical Opening
+        </span>
+      </div>
+
+      <button id="toggle-drawer-btn" type="button" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold text-[#ffd6e7] transition flex items-center gap-1">
+        <span>✦ Chapters</span>
+        <span id="drawer-chevron">▾</span>
+      </button>
+    </div>
+
+    <!-- Optional Quick-Jump Drawer (for revisiting unlocked sections without forcing tab switching) -->
+    <div id="quick-jump-drawer" class="hidden border-t border-white/15 bg-[#1d0f3d]/90 backdrop-blur-lg px-3 sm:px-6 py-3">
+      <div class="max-w-5xl mx-auto flex flex-wrap gap-1.5 justify-center">
+        <button data-jump-target="section-opening" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">1. Opening</button>
+        <button data-jump-target="section-cake" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">2. Birthday Cake</button>
+        <button data-jump-target="section-games" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">3. Mini Games</button>
+        <button data-jump-target="section-gifts" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">4. Gift Room</button>
+        <button data-jump-target="section-universe" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">5. Heart Universe</button>
+        <button data-jump-target="section-about" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">6. About Her</button>
+        <button data-jump-target="section-letter" class="jump-link-btn px-3 py-1 rounded-full text-xs font-medium bg-white/12 hover:bg-white/25 text-[#fffaf5] transition">7. Final Letter</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       CONTINUOUS VERTICAL BIRTHDAY JOURNEY (SECTIONS 1 TO 7)
+  ===================================================================== -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-16 sm:space-y-24">
+
+    <!-- -------------------------------------------------------------------
+         SECTION 1 — MAGICAL OPENING
+    ------------------------------------------------------------------- -->
+    <section id="section-opening" data-chapter-num="1" data-chapter-name="Magical Opening" class="journey-chapter revealed min-h-[78vh] flex flex-col items-center justify-center text-center py-6 relative">
+      <!-- Drifting cloud & butterfly accents -->
+      <div class="cloud-drift absolute top-2 left-2 opacity-30 pointer-events-none">
+        <svg width="132" height="58" viewBox="0 0 130 60" fill="none">
+          <path d="M28 50H98C111 50 120 41 120 29C120 18 111 9 99 9C95 3 88 0 80 0C68 0 58 8 56 19C52 17 47 16 42 16C28 16 18 26 18 39C18 45 22 50 28 50Z" fill="#ffd6e7"/>
+        </svg>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs sm:text-sm text-[#ffd6e7] mb-4">
+        <span>✦</span>
+        <span>A Fairytale Birthday Adventure</span>
+        <span>✦</span>
+      </div>
+
+      <p class="font-poetic italic text-2xl sm:text-4xl md:text-5xl text-[#fffaf5] drop-shadow mb-2">
+        “A Little Universe Made Just For You ♡”
+      </p>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider hitasha-glow my-2 sm:my-4">
+        HITASHA
+      </h1>
+
+      <!-- Animated Butterflies -->
+      <div class="flex items-center justify-center gap-14 sm:gap-28 my-1 pointer-events-none">
+        <svg class="w-10 h-10 -rotate-12" viewBox="0 0 64 64">
+          <g class="wing-left">
+            <path d="M32 32 C16 10, 4 18, 12 34 C6 42, 16 54, 32 38 Z" fill="#ffd6e7" stroke="#fffaf5" stroke-width="1.5"/>
+          </g>
+          <g class="wing-right">
+            <path d="M32 32 C48 10, 60 18, 52 34 C58 42, 48 54, 32 38 Z" fill="#e6d6ff" stroke="#fffaf5" stroke-width="1.5"/>
+          </g>
+          <ellipse cx="32" cy="34" rx="2.5" ry="10" fill="#ffd166"/>
+        </svg>
+        <svg class="w-10 h-10 rotate-12" viewBox="0 0 64 64">
+          <g class="wing-left">
+            <path d="M32 32 C16 10, 4 18, 12 34 C6 42, 16 54, 32 38 Z" fill="#d6ecff" stroke="#fffaf5" stroke-width="1.5"/>
+          </g>
+          <g class="wing-right">
+            <path d="M32 32 C48 10, 60 18, 52 34 C58 42, 48 54, 32 38 Z" fill="#ffd166" stroke="#fffaf5" stroke-width="1.5"/>
+          </g>
+          <ellipse cx="32" cy="34" rx="2.5" ry="10" fill="#fffaf5"/>
+        </svg>
+      </div>
+
+      <!-- Animated Envelope & Gift Box Centerpiece -->
+      <div id="opening-envelope-box" class="my-6 cursor-pointer flex flex-col items-center">
+        <div class="relative w-40 h-32 sm:w-48 sm:h-36 rounded-2xl bg-gradient-to-br from-[#fffaf5] via-[#ffd6e7] to-[#e6d6ff] shadow-[0_0_38px_rgba(255,209,102,0.65)] border-2 border-[#ffd166] flex items-center justify-center overflow-visible">
+          <!-- Animated Top Flap -->
+          <svg id="opening-envelope-flap" class="absolute -top-1 left-0 w-full h-20 z-20 pointer-events-none" viewBox="0 0 200 90" preserveAspectRatio="none">
+            <path d="M2 2 L100 78 L198 2 Z" fill="#ffb3d1" stroke="#ffd166" stroke-width="3"/>
+          </svg>
+          <!-- Heart Seal -->
+          <div class="relative z-10 w-12 h-12 rounded-full bg-gradient-to-tr from-[#ff7aa8] to-[#ffd166] text-white flex items-center justify-center text-xl shadow-md mt-4">
+            ♡
+          </div>
+        </div>
+        <span class="mt-3 text-xs sm:text-sm text-[#ffd6e7]">
+          Scroll down gently or tap below to begin your story
+        </span>
+      </div>
+
+      <button id="enter-little-world-btn" type="button" class="magic-btn px-7 sm:px-10 py-3.5 sm:py-4 rounded-full text-sm sm:text-lg uppercase tracking-wider shadow-2xl">
+        ENTER YOUR LITTLE WORLD ♡
+      </button>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 2 — GRAND BIRTHDAY CAKE EXPERIENCE (5 STRICT STAGES)
+    ------------------------------------------------------------------- -->
+    <section id="section-cake" data-chapter-num="2" data-chapter-name="Grand Birthday Cake" class="journey-chapter flex flex-col items-center">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/12 text-[#ffd166] text-xs font-semibold uppercase tracking-widest mb-2">
+          Chapter 2 • Birthday Cake Ritual
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#fffaf5]">
+          The Grand Birthday Cake
+        </h2>
+      </div>
+
+      <!-- Stage Indicator Pills -->
+      <div class="w-full max-w-2xl glass-panel rounded-2xl p-2 mb-5 grid grid-cols-5 gap-1 text-center text-[11px] sm:text-xs font-semibold">
+        <div id="stage-pill-1" class="py-1.5 px-1 rounded-xl bg-[#ffd166] text-[#221040]">1. Cake</div>
+        <div id="stage-pill-2" class="py-1.5 px-1 rounded-xl bg-white/10 text-[#fffaf5]/75">2. Wish</div>
+        <div id="stage-pill-3" class="py-1.5 px-1 rounded-xl bg-white/10 text-[#fffaf5]/75">3. Blow</div>
+        <div id="stage-pill-4" class="py-1.5 px-1 rounded-xl bg-white/10 text-[#fffaf5]/75">4. Cut</div>
+        <div id="stage-pill-5" class="py-1.5 px-1 rounded-xl bg-white/10 text-[#fffaf5]/75">5. Party</div>
+      </div>
+
+      <!-- Main Cake Stage Card -->
+      <div class="w-full max-w-2xl glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden flex flex-col items-center text-center">
+        <!-- Balloons Layer (Active in Stage 5) -->
+        <div id="stage5-balloons-layer" class="hidden absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+        <!-- Stage Prompt Header -->
+        <div class="relative z-10 mb-5">
+          <h3 id="cake-stage-heading" class="font-poetic italic text-2xl sm:text-3xl font-semibold text-[#ffd6e7]">
+            A Complete Untouched Birthday Cake For You ♡
+          </h3>
+          <p id="cake-stage-subtext" class="text-xs sm:text-sm text-[#fffaf5]/85 mt-1">
+            Smooth pastel frosting, golden stars, floating hearts &amp; glowing candles
+          </p>
+        </div>
+
+        <!-- Whole Cake Illustration (Starts completely whole & uncut; slice separates only on CUT THE CAKE) -->
+        <div id="whole-cake-stage" class="relative z-10 my-4 flex flex-col items-center justify-center">
+          <!-- Animated Knife (Appears in Stage 4) -->
+          <div id="cake-cutting-knife" class="hidden absolute -top-6 right-1 sm:right-4 text-4xl sm:text-5xl drop-shadow-[0_4px_14px_rgba(255,255,255,0.85)] transition-transform duration-700 pointer-events-none z-30">
+            🔪
+          </div>
+
+          <div id="cake-sculpture" class="relative flex flex-col items-center">
+            <!-- 3 Glowing Candles -->
+            <div class="flex items-end justify-center gap-6 sm:gap-8 mb-[-3px] z-20">
+              <div class="flex flex-col items-center">
+                <div class="candle-flame mb-1"></div>
+                <div class="w-3.5 h-10 rounded-t-md bg-gradient-to-b from-[#ffd6e7] to-[#ff8fab] border border-white/50"></div>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="candle-flame mb-1"></div>
+                <div class="w-4 h-12 rounded-t-md bg-gradient-to-b from-[#ffdf85] to-[#ffd166] border border-white/60"></div>
+              </div>
+              <div class="flex flex-col items-center">
+                <div class="candle-flame mb-1"></div>
+                <div class="w-3.5 h-10 rounded-t-md bg-gradient-to-b from-[#d6ecff] to-[#90cdf4] border border-white/50"></div>
+              </div>
+            </div>
+
+            <!-- Cake Tiers + Separable Slice -->
+            <div class="relative flex items-end justify-center">
+              <!-- Main Whole Cake Body -->
+              <div class="cake-main-body flex flex-col items-center">
+                <!-- Top Tier -->
+                <div class="w-28 sm:w-36 h-12 rounded-t-2xl bg-gradient-to-r from-[#ffd6e7] via-[#ffb3d1] to-[#e6d6ff] border-t-4 border-[#fffaf5] flex items-center justify-around px-2 shadow-md">
+                  <span class="text-xs">♡</span>
+                  <span class="text-xs text-[#ffd166]">✦</span>
+                  <span class="text-xs">♡</span>
+                </div>
+                <!-- Bottom Tier -->
+                <div class="w-44 sm:w-56 h-16 rounded-t-xl rounded-b-lg bg-gradient-to-r from-[#e6d6ff] via-[#c8b6ff] to-[#ffd6e7] border-t-4 border-[#fffaf5] flex items-center justify-around px-4 shadow-lg">
+                  <span class="text-sm">🌸</span>
+                  <span class="text-sm text-[#ffdf85]">✦</span>
+                  <span class="text-sm">♡</span>
+                  <span class="text-sm">🌸</span>
+                </div>
+              </div>
+
+              <!-- Separated Slice (Appears & slides outward only when cut in Stage 4) -->
+              <div id="cake-slice-piece" class="cake-separated-slice absolute bottom-0 right-1 w-11 sm:w-14 h-16 rounded-tr-xl rounded-br-lg bg-gradient-to-b from-[#ffdf85] via-[#ffb3d1] to-[#fffaf5] border-2 border-[#ffd166] shadow-[0_0_22px_rgba(255,209,102,0.85)] flex flex-col items-center justify-center text-xs font-bold text-[#29144d]">
+                <span>🍰</span>
+                <span class="text-[10px]">Slice</span>
+              </div>
+            </div>
+
+            <!-- Cake Stand -->
+            <div class="w-52 sm:w-64 h-3 rounded-full bg-gradient-to-r from-[#fffaf5]/75 via-white to-[#fffaf5]/75 shadow-[0_6px_20px_rgba(255,209,102,0.4)]"></div>
+            <div class="w-16 h-5 bg-gradient-to-b from-[#e6d6ff]/80 to-[#ffd6e7]/70 rounded-b-lg"></div>
+            <div class="w-28 h-2.5 rounded-full bg-[#fffaf5]/70"></div>
+          </div>
+        </div>
+
+        <!-- Stage Action Buttons -->
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 mt-2">
+          <!-- Stage 1 -> Stage 2 -->
+          <button id="btn-to-wish-stage" type="button" class="magic-btn px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+            Make a Wish ♡
+          </button>
+
+          <!-- Stage 2 Wish Moment -->
+          <button id="btn-make-wish-sparkle" type="button" class="hidden magic-btn px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+            ✦ Let The Universe Hear My Wish ✦
+          </button>
+
+          <!-- Stage 3 Blow Candles (Tap + Mic) -->
+          <button id="btn-tap-blow-candles" type="button" class="hidden magic-btn px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+            Blow The Candles 💨
+          </button>
+          <button id="btn-mic-blow-candles" type="button" class="hidden px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-xs sm:text-sm font-semibold text-[#d6ecff] transition">
+            🎤 Blow via Mic
+          </button>
+
+          <!-- Stage 4 Cut Cake (Locked until Stage 3 candles are blown out) -->
+          <button id="btn-cut-the-cake" type="button" disabled class="hidden px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-bold bg-white/15 text-[#fffaf5]/50 cursor-not-allowed transition">
+            CUT THE CAKE 🔪
+          </button>
+        </div>
+
+        <!-- Stage 5 Grand Celebration Banner + CONTINUE Button -->
+        <div id="cake-stage-5-banner" class="hidden relative z-10 mt-6 pt-5 border-t border-white/20 w-full flex flex-col items-center">
+          <h3 class="font-display text-3xl sm:text-5xl font-bold hitasha-glow mb-2">
+            HAPPY BIRTHDAY HITASHA ♡
+          </h3>
+          <p class="font-poetic italic text-xl text-[#ffd6e7] mb-5">
+            May every sparkle around you stay all year long!
+          </p>
+          <button data-continue-to="section-games" type="button" class="continue-btn px-8 py-3 rounded-full text-sm uppercase tracking-wider">
+            CONTINUE TO MINI GAMES →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 3 — MINI GAME CARNIVAL (ALL 6 GAMES)
+    ------------------------------------------------------------------- -->
+    <section id="section-games" data-chapter-num="3" data-chapter-name="Mini Game Carnival" class="journey-chapter flex flex-col items-center">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/12 text-[#ffd6e7] text-xs font-semibold uppercase tracking-widest mb-2">
+          Chapter 3 • Play At Your Own Pace
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#fffaf5]">
+          Mini Game Carnival ♡
+        </h2>
+        <p class="font-poetic italic text-lg sm:text-xl text-[#d6ecff]">
+          Six sweet mini-games — tap CONTINUE whenever you are ready for the Gift Room
+        </p>
+      </div>
+
+      <!-- 6 Game Switcher -->
+      <div class="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 mb-4">
+        <button data-carnival-game="catch" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-bold bg-[#ffd166] text-[#221040] transition">1. Catch Hearts</button>
+        <button data-carnival-game="pop" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition">2. Pop Balloons</button>
+        <button data-carnival-game="hidden" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition">3. Hidden Heart</button>
+        <button data-carnival-game="match" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition">4. Heart Match</button>
+        <button data-carnival-game="mystery" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition">5. Mystery Gift</button>
+        <button data-carnival-game="stars" class="carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition">6. Wishing Stars</button>
+      </div>
+
+      <!-- Carnival Game Stage -->
+      <div class="w-full max-w-3xl glass-panel rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+          <div>
+            <h3 id="carnival-game-title" class="font-display text-lg sm:text-2xl font-bold text-[#ffd166]">Catch the Hearts</h3>
+            <p id="carnival-game-desc" class="text-xs sm:text-sm text-[#fffaf5]/85">Tap 10 falling hearts to collect points!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="carnival-score-pill" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-[#ffd6e7]">Score: 0 / 10</span>
+            <button id="carnival-restart-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#ffb3d1] to-[#ffd166] text-[#221040] text-xs font-bold hover:scale-105 active:scale-95 transition">
+              ↻ Restart
+            </button>
+          </div>
+        </div>
+
+        <div id="carnival-arena" class="relative w-full min-h-[300px] sm:min-h-[330px] rounded-2xl bg-gradient-to-b from-[#281354]/85 via-[#431e75]/80 to-[#6a328b]/80 border border-white/20 overflow-hidden flex items-center justify-center p-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div id="carnival-reward-box" class="hidden mt-4 rounded-2xl bg-[#ffd166]/20 border border-[#ffd166]/60 p-3.5 text-center">
+          <p id="carnival-reward-msg" class="font-poetic text-lg sm:text-xl font-semibold text-[#ffdf85]"></p>
+        </div>
+
+        <div class="mt-6 flex justify-center">
+          <button data-continue-to="section-gifts" type="button" class="continue-btn px-8 py-3 rounded-full text-sm uppercase tracking-wider">
+            CONTINUE TO GIFT ROOM →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 4 — MAGICAL GIFT ROOM
+    ------------------------------------------------------------------- -->
+    <section id="section-gifts" data-chapter-num="4" data-chapter-name="Magical Gift Room" class="journey-chapter flex flex-col items-center">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/12 text-[#ffd6e7] text-xs font-semibold uppercase tracking-widest mb-2">
+          Chapter 4 • Ribbons &amp; Little Surprises
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#fffaf5]">
+          The Magical Gift Room 🎁
+        </h2>
+        <p class="font-poetic italic text-lg sm:text-xl text-[#ffd6e7]">
+          Tap any floating gift box to unwrap a sweet surprise
+        </p>
+      </div>
+
+      <div id="gift-room-boxes" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <!-- Populated by JS with the 5 requested gift categories -->
+      </div>
+
+      <div id="gift-room-message-card" class="hidden mt-6 w-full max-w-lg glass-cream rounded-3xl p-6 text-center border-2 border-[#ffd166]">
+        <div id="gift-card-icon" class="text-4xl mb-2">🎀</div>
+        <span id="gift-card-label" class="inline-block px-3 py-0.5 rounded-full bg-[#ffd6e7] text-[#29144d] text-xs font-bold uppercase tracking-wider mb-2"></span>
+        <p id="gift-card-text" class="font-poetic text-2xl font-semibold text-[#221040] leading-snug"></p>
+      </div>
+
+      <div class="mt-7">
+        <button data-continue-to="section-universe" type="button" class="continue-btn px-8 py-3 rounded-full text-sm uppercase tracking-wider">
+          CONTINUE TO HEART UNIVERSE →
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 5 — THE HEART UNIVERSE
+    ------------------------------------------------------------------- -->
+    <section id="section-universe" data-chapter-num="5" data-chapter-name="The Heart Universe" class="journey-chapter flex flex-col items-center">
+      <div class="text-center mb-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/12 text-[#d6ecff] text-xs font-semibold uppercase tracking-widest mb-2">
+          Chapter 5 • Dreamy Night Sky
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#fffaf5]">
+          The Heart Universe 🌙
+        </h2>
+        <p class="font-poetic italic text-lg sm:text-xl text-[#ffd6e7]">
+          Tap the glowing moon, stars, clouds, butterflies, or floating hearts
+        </p>
+      </div>
+
+      <div class="relative w-full h-[370px] sm:h-[420px] rounded-3xl overflow-hidden border border-white/25 shadow-2xl bg-gradient-to-b from-[#13082c] via-[#2b1459] to-[#5d2a84]">
+        <!-- Glowing Moon -->
+        <button id="sky-moon-btn" type="button" aria-label="Tap glowing moon" class="absolute top-6 right-7 sm:right-12 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#fffaf5] via-[#ffdf85] to-[#ffd166] shadow-[0_0_45px_rgba(255,223,133,0.9)] flex items-center justify-center text-2xl text-[#4a2800] hover:scale-105 active:scale-95 transition cursor-pointer z-10">
+          ☾
+        </button>
+
+        <!-- Glowing Clouds -->
+        <button data-sky-msg="Soft clouds drifting by with calm wishes for Hitasha." type="button" class="sky-clickable cloud-drift absolute top-14 left-3 sm:left-10 z-10 cursor-pointer hover:scale-105 transition">
+          <svg width="128" height="58" viewBox="0 0 130 60" fill="none">
+            <path d="M28 50H98C111 50 120 41 120 29C120 18 111 9 99 9C95 3 88 0 80 0C68 0 58 8 56 19C52 17 47 16 42 16C28 16 18 26 18 39C18 45 22 50 28 50Z" fill="rgba(214,236,255,0.88)"/>
+          </svg>
+        </button>
+
+        <button data-sky-msg="A pastel cloud holding a tiny smile just for you." type="button" class="sky-clickable cloud-drift absolute bottom-8 right-4 sm:right-12 z-10 cursor-pointer hover:scale-105 transition" style="animation-delay: -10s;">
+          <svg width="132" height="60" viewBox="0 0 130 60" fill="none">
+            <path d="M28 50H98C111 50 120 41 120 29C120 18 111 9 99 9C95 3 88 0 80 0C68 0 58 8 56 19C52 17 47 16 42 16C28 16 18 26 18 39C18 45 22 50 28 50Z" fill="rgba(255,214,231,0.85)"/>
+          </svg>
+        </button>
+
+        <!-- Interactive Stars -->
+        <button data-sky-msg="A bright wish shining for Hitasha's birthday." type="button" class="sky-clickable absolute top-10 left-[38%] text-2xl sm:text-3xl text-[#ffdf85] drop-shadow-[0_0_12px_#ffd166] hover:scale-125 transition cursor-pointer z-10">✦</button>
+        <button data-sky-msg="May gentle joy follow you into every season." type="button" class="sky-clickable absolute top-32 left-[22%] text-xl sm:text-2xl text-[#fffaf5] drop-shadow-[0_0_10px_#fffaf5] hover:scale-125 transition cursor-pointer z-10">✧</button>
+        <button data-sky-msg="Another star twinkling quietly for your dreams." type="button" class="sky-clickable absolute top-28 right-[32%] text-2xl sm:text-3xl text-[#ffd6e7] drop-shadow-[0_0_12px_#ffb3d1] hover:scale-125 transition cursor-pointer z-10">✦</button>
+        <button data-sky-msg="A soft spark of good fortune for you." type="button" class="sky-clickable absolute bottom-24 left-[48%] text-xl sm:text-2xl text-[#d6ecff] drop-shadow-[0_0_10px_#d6ecff] hover:scale-125 transition cursor-pointer z-10">✧</button>
+
+        <!-- Interactive Butterflies -->
+        <button data-sky-butterfly="true" type="button" class="sky-clickable absolute top-44 left-[14%] cursor-pointer hover:scale-125 transition z-20 p-1">
+          <svg class="w-10 h-10" viewBox="0 0 64 64">
+            <g class="wing-left"><path d="M32 32 C16 10, 4 18, 12 34 C6 42, 16 54, 32 38 Z" fill="#ffd6e7"/></g>
+            <g class="wing-right"><path d="M32 32 C48 10, 60 18, 52 34 C58 42, 48 54, 32 38 Z" fill="#ffdf85"/></g>
+            <ellipse cx="32" cy="34" rx="2.5" ry="10" fill="#fffaf5"/>
+          </svg>
+        </button>
+
+        <button data-sky-butterfly="true" type="button" class="sky-clickable absolute bottom-20 right-[24%] cursor-pointer hover:scale-125 transition z-20 p-1">
+          <svg class="w-10 h-10" viewBox="0 0 64 64">
+            <g class="wing-left"><path d="M32 32 C16 10, 4 18, 12 34 C6 42, 16 54, 32 38 Z" fill="#c8b6ff"/></g>
+            <g class="wing-right"><path d="M32 32 C48 10, 60 18, 52 34 C58 42, 48 54, 32 38 Z" fill="#d6ecff"/></g>
+            <ellipse cx="32" cy="34" rx="2.5" ry="10" fill="#fffaf5"/>
+          </svg>
+        </button>
+
+        <!-- Interactive Floating Hearts -->
+        <button data-sky-msg="A soft floating heart sent straight to Hitasha ♡" type="button" class="sky-clickable animate-bounce absolute bottom-14 left-[18%] text-2xl sm:text-3xl text-[#ff8fab] drop-shadow-[0_0_12px_#ff8fab] hover:scale-125 transition cursor-pointer z-20">♡</button>
+        <button data-sky-msg="Warmth & care floating across the night sky ♡" type="button" class="sky-clickable animate-pulse absolute top-1/2 left-[56%] text-2xl sm:text-3xl text-[#ffd6e7] drop-shadow-[0_0_12px_#ffd6e7] hover:scale-125 transition cursor-pointer z-20">♥</button>
+        <button data-sky-msg="A tiny golden heart kept safe for you ♡" type="button" class="sky-clickable animate-bounce absolute bottom-28 left-[72%] text-xl sm:text-2xl text-[#ffdf85] drop-shadow-[0_0_12px_#ffd166] hover:scale-125 transition cursor-pointer z-20">♡</button>
+      </div>
+
+      <div class="mt-4 w-full max-w-xl glass-panel rounded-2xl px-5 py-3.5 text-center border border-[#ffd166]/40">
+        <p id="sky-whisper-output" class="font-poetic italic text-xl sm:text-2xl text-[#fffaf5]">
+          Tap any glowing object in the sky to discover its little note...
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <button data-continue-to="section-about" type="button" class="continue-btn px-8 py-3 rounded-full text-sm uppercase tracking-wider">
+          CONTINUE TO LITTLE THINGS ABOUT HER →
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 6 — LITTLE THINGS ABOUT HER
+    ------------------------------------------------------------------- -->
+    <section id="section-about" data-chapter-num="6" data-chapter-name="Little Things About Her" class="journey-chapter flex flex-col items-center">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/12 text-[#ffd6e7] text-xs font-semibold uppercase tracking-widest mb-2">
+          Chapter 6 • Heart Cards
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-[#fffaf5]">
+          Little Things About Her ♡
+        </h2>
+        <p class="font-poetic italic text-lg sm:text-xl text-[#d6ecff]">
+          Tap each heart card to flip it over
+        </p>
+      </div>
+
+      <div id="about-heart-cards" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-7">
+        <button data-continue-to="section-letter" type="button" class="continue-btn px-8 py-3 rounded-full text-sm uppercase tracking-wider">
+          CONTINUE TO ONE LAST LITTLE THING →
+        </button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 7 — THE FINAL EMOTIONAL LETTER (AT THE VERY END)
+    ------------------------------------------------------------------- -->
+    <section id="section-letter" data-chapter-num="7" data-chapter-name="Final Emotional Letter" class="journey-chapter flex flex-col items-center pb-12">
+      <div class="w-full max-w-3xl rounded-3xl p-5 sm:p-9 relative overflow-hidden border border-white/25 shadow-2xl bg-gradient-to-b from-[#170833] via-[#351460] to-[#7c2f6e]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs uppercase tracking-widest text-[#ffd6e7]/85">✦ Final Night Sky Surprise ✦</span>
+          <span class="text-2xl drop-shadow-[0_0_16px_#ffdf85]">🌕</span>
+        </div>
+
+        <!-- Sealed Envelope State -->
+        <div id="final-envelope-cover" class="py-7 sm:py-10 flex flex-col items-center text-center">
+          <h2 class="font-poetic italic text-3xl sm:text-5xl text-[#fffaf5] mb-6 drop-shadow">
+            “One Last Little Thing... ♡”
+          </h2>
+
+          <button id="open-final-letter-btn" type="button" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-44 h-32 sm:w-56 sm:h-40 rounded-2xl bg-gradient-to-br from-[#fffaf5] via-[#ffd6e7] to-[#e6d6ff] shadow-[0_0_40px_rgba(255,214,231,0.65)] border-2 border-[#ffd166] flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-300">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#ff7aa8] to-[#ffd166] text-white flex items-center justify-center text-xl shadow-md mb-1">
+                ♡
+              </div>
+              <span class="font-poetic italic text-base sm:text-lg font-bold text-[#29144d]">For Hitasha</span>
+            </div>
+            <span class="mt-4 magic-btn px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+              Open Envelope ♡
+            </span>
+          </button>
+        </div>
+
+        <!-- Typed Letter Reveal State -->
+        <div id="final-letter-body-wrap" class="hidden flex-col items-center">
+          <div class="w-full rounded-2xl bg-[#fffaf5]/95 text-[#221040] p-5 sm:p-8 shadow-inner border border-[#ffd166]">
+            <div id="typed-letter-output" class="font-poetic text-xl sm:text-2xl leading-relaxed whitespace-pre-line min-h-[260px]"></div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <button id="reveal-full-letter-btn" type="button" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs text-[#ffd6e7] transition">
+              Show Full Letter
+            </button>
+            <button id="replay-typing-btn" type="button" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs text-[#ffdf85] transition">
+              ↻ Replay Typing
+            </button>
+          </div>
+
+          <!-- Closing Lines + Heart Explosion -->
+          <div id="final-closing-lines" class="hidden mt-6 text-center space-y-2 py-4 px-4 rounded-2xl bg-white/10 border border-[#ffd166]/55">
+            <p class="font-poetic italic text-xl sm:text-2xl text-[#ffd6e7]">Some surprises are made with code.</p>
+            <p class="font-poetic italic text-xl sm:text-2xl text-[#e6d6ff]">Some are made with feelings.</p>
+            <p class="font-poetic italic text-2xl sm:text-3xl font-bold text-[#ffdf85]">This little universe was made with both. ♡</p>
+            <div class="pt-3">
+              <button id="final-heart-burst-btn" type="button" class="magic-btn px-6 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider">
+                ♡ Heart Explosion Finale ♡
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT: AUDIO, PARTICLES, SCROLL JOURNEY & ALL 7 SECTIONS
+  ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. WEB AUDIO SYNTHESIZER (FAIRYTALE PIANO / MUSIC BOX + SFX)
+      ------------------------------------------------------------------- */
+      const FairytaleAudio = (() => {
+        let ctx = null;
+        let masterGain = null;
+        let musicGain = null;
+        let sfxGain = null;
+        let playing = false;
+        let muted = false;
+        let timer = null;
+        let step = 0;
+
+        const notes = [
+          523.25, 659.25, 783.99, 987.77,
+          880.00, 659.25, 523.25, 659.25,
+          698.46, 880.00, 1046.50, 880.00,
+          783.99, 659.25, 587.33, 659.25
+        ];
+
+        const bass = [
+          [130.81, 196.00],
+          [110.00, 164.81],
+          [87.31, 130.81],
+          [98.00, 146.83]
+        ];
+
+        function ensureAudio() {
+          try {
+            if (!ctx) {
+              const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+              ctx = new AudioContextClass();
+              masterGain = ctx.createGain();
+              musicGain = ctx.createGain();
+              sfxGain = ctx.createGain();
+
+              musicGain.gain.value = 0.22;
+              sfxGain.gain.value = 0.34;
+              masterGain.gain.value = muted ? 0 : 0.85;
+
+              musicGain.connect(masterGain);
+              sfxGain.connect(masterGain);
+              masterGain.connect(ctx.destination);
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume();
+            }
+          } catch (e) {}
+        }
+
+        function tone(freq, dur, type, vol, bus, delay = 0) {
+          if (!ctx || muted) return;
+          try {
+            const t = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+            osc.connect(g);
+            g.connect(bus);
+            osc.start(t);
+            osc.stop(t + dur + 0.04);
+          } catch (e) {}
+        }
+
+        function loop() {
+          if (!playing || !ctx) return;
+          const n = notes[step % notes.length];
+          tone(n, 0.95, 'sine', 0.12, musicGain, 0);
+          tone(n * 2, 0.42, 'triangle', 0.025, musicGain, 0.02);
+
+          if (step % 4 === 0) {
+            const ch = bass[Math.floor(step / 4) % bass.length];
+            ch.forEach((f) => tone(f, 2.1, 'sine', 0.075, musicGain, 0));
+          }
+
+          step++;
+          timer = setTimeout(loop, 460);
+        }
+
+        function updateIndicator() {
+          const glyph = document.getElementById('music-play-glyph');
+          const muteGlyph = document.getElementById('music-mute-glyph');
+          const label = document.getElementById('music-state-label');
+          const eq = document.getElementById('music-eq');
+
+          if (glyph) glyph.textContent = playing ? '❚❚' : '▶';
+          if (muteGlyph) muteGlyph.textContent = muted ? '🔇' : '🔊';
+          if (label) label.textContent = muted ? 'Muted' : (playing ? 'Playing' : 'Paused');
+          if (eq) {
+            if (playing && !muted) eq.classList.add('eq-playing');
+            else eq.classList.remove('eq-playing');
+          }
+        }
+
+        function start() {
+          ensureAudio();
+          if (playing) return;
+          playing = true;
+          clearTimeout(timer);
+          loop();
+          updateIndicator();
+        }
+
+        function togglePlay() {
+          if (playing) {
+            playing = false;
+            clearTimeout(timer);
+            updateIndicator();
+          } else {
+            start();
+          }
+        }
+
+        function toggleMute() {
+          ensureAudio();
+          muted = !muted;
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, ctx.currentTime, 0.04);
+          }
+          updateIndicator();
+        }
+
+        function sfxHeart() {
+          ensureAudio();
+          tone(783.99, 0.2, 'sine', 0.16, sfxGain, 0);
+          tone(1046.5, 0.28, 'sine', 0.14, sfxGain, 0.06);
+        }
+
+        function sfxPop() {
+          ensureAudio();
+          tone(330, 0.08, 'triangle', 0.18, sfxGain, 0);
+          tone(660, 0.12, 'sine', 0.15, sfxGain, 0.04);
+        }
+
+        function sfxGift() {
+          ensureAudio();
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            tone(f, 0.34, 'triangle', 0.14, sfxGain, i * 0.065);
+          });
+        }
+
+        function sfxFlip() {
+          ensureAudio();
+          tone(659.25, 0.16, 'sine', 0.12, sfxGain, 0);
+          tone(880.00, 0.2, 'sine', 0.12, sfxGain, 0.05);
+        }
+
+        function sfxCelebrate() {
+          ensureAudio();
+          [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+            tone(f, 0.48, 'triangle', 0.16, sfxGain, i * 0.08);
+          });
+        }
+
+        return { start, togglePlay, toggleMute, sfxHeart, sfxPop, sfxGift, sfxFlip, sfxCelebrate };
+      })();
+
+      let unlockedAudioByGesture = false;
+      document.addEventListener('pointerdown', () => {
+        if (!unlockedAudioByGesture) {
+          unlockedAudioByGesture = true;
+          FairytaleAudio.start();
+        }
+      }, { once: true });
+
+      document.getElementById('music-play-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockedAudioByGesture = true;
+        FairytaleAudio.togglePlay();
+      });
+
+      document.getElementById('music-mute-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockedAudioByGesture = true;
+        FairytaleAudio.toggleMute();
+      });
+
+      /* -------------------------------------------------------------------
+         2. TOAST HELPER
+      ------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('magic-toast');
+        const txt = document.getElementById('magic-toast-text');
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.remove('opacity-0', '-translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', '-translate-y-3');
+        }, 2600);
+      }
+
+      /* -------------------------------------------------------------------
+         3. AMBIENT SKY & BURST CANVASES
+      ------------------------------------------------------------------- */
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const actx = ambientCanvas.getContext('2d');
+      const burstCanvas = document.getElementById('burst-canvas');
+      const bctx = burstCanvas.getContext('2d');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let ambientList = [];
+      let burstList = [];
+      let shootingStar = null;
+
+      function handleResize() {
+        vw = ambientCanvas.width = burstCanvas.width = window.innerWidth;
+        vh = ambientCanvas.height = burstCanvas.height = window.innerHeight;
+        seedAmbient();
+      }
+
+      function seedAmbient() {
+        const total = Math.min(90, Math.floor((vw * vh) / 13500));
+        const colors = ['#ffd6e7', '#ffb3d1', '#e6d6ff', '#d6ecff', '#ffd166', '#fffaf5'];
+        const kinds = ['heart', 'star', 'petal'];
+        ambientList = [];
+        for (let i = 0; i < total; i++) {
+          ambientList.push({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            size: 3.5 + Math.random() * 7.5,
+            vy: 0.25 + Math.random() * 0.6,
+            vx: (Math.random() - 0.5) * 0.4,
+            phase: Math.random() * Math.PI * 2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            kind: kinds[Math.floor(Math.random() * kinds.length)],
+            alpha: 0.35 + Math.random() * 0.6
+          });
+        }
+      }
+
+      function traceHeart(ctx, s) {
+        ctx.beginPath();
+        const topH = s * 0.3;
+        ctx.moveTo(0, topH);
+        ctx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, topH);
+        ctx.bezierCurveTo(-s / 2, (s + topH) / 2, 0, (s + topH) / 1.25, 0, s);
+        ctx.bezierCurveTo(0, (s + topH) / 1.25, s / 2, (s + topH) / 2, s / 2, topH);
+        ctx.bezierCurveTo(s / 2, 0, 0, 0, 0, topH);
+        ctx.closePath();
+      }
+
+      function burstParticles(x, y, count = 40, mode = 'mixed') {
+        const palette = ['#ffd6e7', '#ffb3d1', '#e6d6ff', '#d6ecff', '#ffd166', '#ffdf85', '#fffaf5'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 2.2 + Math.random() * 6.5;
+          burstList.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            gravity: mode === 'firework' ? 0.08 : 0.12,
+            size: 5 + Math.random() * 7,
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.011,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.18,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape: mode === 'hearts' ? 'heart' : (Math.random() > 0.45 ? 'heart' : 'confetti')
+          });
+        }
+      }
+
+      function tickCanvas() {
+        actx.clearRect(0, 0, vw, vh);
+
+        for (let i = 0; i < ambientList.length; i++) {
+          const p = ambientList[i];
+          p.y -= p.vy;
+          p.phase += 0.016;
+          p.x += p.vx + Math.sin(p.phase) * 0.35;
+
+          if (p.y < -20) {
+            p.y = vh + 20;
+            p.x = Math.random() * vw;
+          }
+          if (p.x < -20) p.x = vw + 20;
+          if (p.x > vw + 20) p.x = -20;
+
+          actx.save();
+          actx.globalAlpha = p.alpha;
+          actx.translate(p.x, p.y);
+          actx.fillStyle = p.color;
+
+          if (p.kind === 'heart') {
+            traceHeart(actx, p.size);
+            actx.fill();
+          } else if (p.kind === 'petal') {
+            actx.rotate(p.phase);
+            actx.beginPath();
+            actx.ellipse(0, 0, p.size * 0.7, p.size * 0.36, 0, 0, Math.PI * 2);
+            actx.fill();
+          } else {
+            actx.beginPath();
+            actx.arc(0, 0, p.size * 0.3, 0, Math.PI * 2);
+            actx.fill();
+          }
+          actx.restore();
+        }
+
+        if (!shootingStar && Math.random() < 0.004) {
+          shootingStar = {
+            x: Math.random() * vw * 0.75,
+            y: Math.random() * vh * 0.35,
+            vx: 6.5 + Math.random() * 3.5,
+            vy: 3 + Math.random() * 2.2,
+            life: 1
+          };
+        }
+        if (shootingStar) {
+          actx.save();
+          actx.strokeStyle = `rgba(255, 250, 245, ${shootingStar.life})`;
+          actx.lineWidth = 2;
+          actx.beginPath();
+          actx.moveTo(shootingStar.x, shootingStar.y);
+          actx.lineTo(shootingStar.x - shootingStar.vx * 7, shootingStar.y - shootingStar.vy * 7);
+          actx.stroke();
+          actx.restore();
+
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 0.025;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+
+        bctx.clearRect(0, 0, vw, vh);
+        for (let i = burstList.length - 1; i >= 0; i--) {
+          const b = burstList[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += b.gravity;
+          b.rot += b.vrot;
+          b.alpha -= b.decay;
+
+          if (b.alpha <= 0) {
+            burstList.splice(i, 1);
+            continue;
+          }
+
+          bctx.save();
+          bctx.globalAlpha = Math.max(0, b.alpha);
+          bctx.translate(b.x, b.y);
+          bctx.rotate(b.rot);
+          bctx.fillStyle = b.color;
+          if (b.shape === 'heart') {
+            traceHeart(bctx, b.size);
+            bctx.fill();
+          } else {
+            bctx.fillRect(-b.size / 2, -b.size / 3, b.size, b.size * 0.65);
+          }
+          bctx.restore();
+        }
+
+        requestAnimationFrame(tickCanvas);
+      }
+
+      window.addEventListener('resize', handleResize);
+      handleResize();
+      requestAnimationFrame(tickCanvas);
+
+      /* -------------------------------------------------------------------
+         4. CONTINUOUS VERTICAL JOURNEY: OBSERVER, PROGRESS & CONTINUE
+      ------------------------------------------------------------------- */
+      const chapters = Array.from(document.querySelectorAll('.journey-chapter'));
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      chapters.forEach((sec) => revealObserver.observe(sec));
+
+      function updateProgressBar() {
+        const scrollTop = window.scrollY || window.pageYOffset;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(14, Math.round((scrollTop / docHeight) * 100)));
+        const fill = document.getElementById('journey-progress-fill');
+        if (fill) fill.style.width = `${pct}%`;
+
+        // Detect active chapter near viewport center
+        const mid = scrollTop + window.innerHeight * 0.4;
+        let currentSec = chapters[0];
+        for (const sec of chapters) {
+          if (sec.offsetTop <= mid) currentSec = sec;
+        }
+        if (currentSec) {
+          const num = currentSec.getAttribute('data-chapter-num') || '1';
+          const cname = currentSec.getAttribute('data-chapter-name') || '';
+          const ind = document.getElementById('journey-chapter-indicator');
+          if (ind) ind.textContent = `Chapter ${num} of 7 • ${cname}`;
+        }
+      }
+
+      window.addEventListener('scroll', updateProgressBar, { passive: true });
+      updateProgressBar();
+
+      // Quick-jump drawer toggle
+      const drawerBtn = document.getElementById('toggle-drawer-btn');
+      const drawerEl = document.getElementById('quick-jump-drawer');
+      const chevronEl = document.getElementById('drawer-chevron');
+
+      drawerBtn.addEventListener('click', () => {
+        const open = drawerEl.classList.toggle('hidden');
+        chevronEl.textContent = open ? '▾' : '▴';
+      });
+
+      document.querySelectorAll('.jump-link-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-jump-target');
+          const el = document.getElementById(targetId);
+          if (el) {
+            el.classList.add('revealed');
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          drawerEl.classList.add('hidden');
+          chevronEl.textContent = '▾';
+        });
+      });
+
+      // CONTINUE buttons across sections
+      document.querySelectorAll('[data-continue-to]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-continue-to');
+          const targetEl = document.getElementById(targetId);
+          FairytaleAudio.sfxFlip();
+          burstParticles(vw * 0.5, vh * 0.5, 26, 'hearts');
+          if (targetEl) {
+            targetEl.classList.add('revealed');
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         5. SECTION 1 — MAGICAL OPENING INTERACTION
+      ------------------------------------------------------------------- */
+      function triggerWorldEntry() {
+        unlockedAudioByGesture = true;
+        FairytaleAudio.start();
+        FairytaleAudio.sfxGift();
+        document.getElementById('opening-envelope-box').classList.add('envelope-opened');
+        burstParticles(vw * 0.35, vh * 0.45, 50, 'hearts');
+        burstParticles(vw * 0.65, vh * 0.45, 50, 'mixed');
+
+        const cakeSec = document.getElementById('section-cake');
+        if (cakeSec) {
+          cakeSec.classList.add('revealed');
+          setTimeout(() => {
+            cakeSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 420);
+        }
+      }
+
+      document.getElementById('enter-little-world-btn').addEventListener('click', triggerWorldEntry);
+      document.getElementById('opening-envelope-box').addEventListener('click', triggerWorldEntry);
+
+      /* -------------------------------------------------------------------
+         6. SECTION 2 — GRAND BIRTHDAY CAKE EXPERIENCE (5 STRICT STAGES)
+      ------------------------------------------------------------------- */
+      let cakeStage = 1;
+      let candlesBlownOut = false;
+      let sliceSeparated = false;
+
+      function highlightCakeStagePill(st) {
+        for (let i = 1; i <= 5; i++) {
+          const pill = document.getElementById(`stage-pill-${i}`);
+          if (!pill) continue;
+          if (i === st) {
+            pill.className = 'py-1.5 px-1 rounded-xl bg-[#ffd166] text-[#221040] font-bold transition';
+          } else if (i < st) {
+            pill.className = 'py-1.5 px-1 rounded-xl bg-[#ffd6e7]/35 text-[#fffaf5] transition';
+          } else {
+            pill.className = 'py-1.5 px-1 rounded-xl bg-white/10 text-[#fffaf5]/75 transition';
+          }
+        }
+      }
+
+      function enterCakeStage(st) {
+        cakeStage = st;
+        highlightCakeStagePill(st);
+
+        const heading = document.getElementById('cake-stage-heading');
+        const subtext = document.getElementById('cake-stage-subtext');
+
+        const btnToWish = document.getElementById('btn-to-wish-stage');
+        const btnWishSparkle = document.getElementById('btn-make-wish-sparkle');
+        const btnTapBlow = document.getElementById('btn-tap-blow-candles');
+        const btnMicBlow = document.getElementById('btn-mic-blow-candles');
+        const btnCutCake = document.getElementById('btn-cut-the-cake');
+        const knife = document.getElementById('cake-cutting-knife');
+        const balloonsLayer = document.getElementById('stage5-balloons-layer');
+        const stage5Banner = document.getElementById('cake-stage-5-banner');
+
+        btnToWish.classList.add('hidden');
+        btnWishSparkle.classList.add('hidden');
+        btnTapBlow.classList.add('hidden');
+        btnMicBlow.classList.add('hidden');
+        btnCutCake.classList.add('hidden');
+        knife.classList.add('hidden');
+
+        if (st === 1) {
+          heading.textContent = 'A Complete Untouched Birthday Cake For You ♡';
+          subtext.textContent = 'Smooth pastel frosting, golden stars, floating hearts & glowing candles';
+          btnToWish.classList.remove('hidden');
+        } else if (st === 2) {
+          heading.textContent = 'Close your eyes, make your sweetest wish and let the universe hear it. ♡';
+          subtext.textContent = 'Hold your wish in your heart and send it to the stars';
+          btnWishSparkle.classList.remove('hidden');
+        } else if (st === 3) {
+          heading.textContent = 'Blow Out The Candles';
+          subtext.textContent = 'Tap to blow the candles or use your microphone';
+          btnTapBlow.classList.remove('hidden');
+          btnMicBlow.classList.remove('hidden');
+        } else if (st === 4) {
+          heading.textContent = 'Time To Cut The Cake';
+          subtext.textContent = 'Tap CUT THE CAKE to slice and lift out a sweet piece';
+          knife.classList.remove('hidden');
+          btnCutCake.classList.remove('hidden');
+          unlockCutButton();
+        } else if (st === 5) {
+          heading.textContent = 'Celebration Time!';
+          subtext.textContent = 'Balloons, confetti, sparkles & hearts for Hitasha';
+          balloonsLayer.classList.remove('hidden');
+          stage5Banner.classList.remove('hidden');
+          populateStage5Balloons();
+          FairytaleAudio.sfxCelebrate();
+          burstParticles(vw * 0.5, vh * 0.45, 70, 'firework');
+        }
+      }
+
+      function unlockCutButton() {
+        const btnCutCake = document.getElementById('btn-cut-the-cake');
+        if (!candlesBlownOut) {
+          btnCutCake.disabled = true;
+          btnCutCake.className = 'px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider font-bold bg-white/15 text-[#fffaf5]/50 cursor-not-allowed transition';
+        } else {
+          btnCutCake.disabled = false;
+          btnCutCake.className = 'magic-btn px-7 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider cursor-pointer';
+        }
+      }
+
+      function extinguishAllCandles() {
+        if (candlesBlownOut) return;
+        candlesBlownOut = true;
+        document.querySelectorAll('.candle-flame').forEach((fl) => {
+          fl.classList.add('extinguished');
+        });
+        FairytaleAudio.sfxHeart();
+        burstParticles(vw * 0.5, vh * 0.45, 55, 'hearts');
+        showToast('✦ All candles blown out! Cake cutting is now unlocked ♡');
+        setTimeout(() => enterCakeStage(4), 750);
+      }
+
+      function performCakeCut() {
+        if (!candlesBlownOut || sliceSeparated) return;
+        sliceSeparated = true;
+        const knife = document.getElementById('cake-cutting-knife');
+        const sculpture = document.getElementById('cake-sculpture');
+        if (knife) {
+          knife.style.transform = 'translate(-42px, 68px) rotate(-35deg)';
+        }
+        setTimeout(() => {
+          if (sculpture) sculpture.classList.add('cake-is-cut');
+          FairytaleAudio.sfxPop();
+          burstParticles(vw * 0.5, vh * 0.5, 45, 'mixed');
+          showToast('🍰 A sweet slice separated while the cake stays intact ♡');
+          setTimeout(() => enterCakeStage(5), 950);
+        }, 350);
+      }
+
+      function populateStage5Balloons() {
+        const layer = document.getElementById('stage5-balloons-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+        const cols = ['#ffb3d1', '#ffd166', '#e6d6ff', '#d6ecff', '#ff8fab'];
+        for (let i = 0; i < 14; i++) {
+          const bal = document.createElement('div');
+          const c = cols[i % cols.length];
+          bal.className = 'celebration-balloon absolute w-9 h-11 rounded-full';
+          bal.style.left = `${5 + i * 6.8}%`;
+          bal.style.setProperty('--bdur', `${6 + (i % 4) * 1.3}s`);
+          bal.style.animationDelay = `${(i % 5) * 0.55}s`;
+          bal.style.background = `radial-gradient(circle at 30% 30%, #fffaf5 8%, ${c} 55%)`;
+          layer.appendChild(bal);
+        }
+      }
+
+      document.getElementById('btn-to-wish-stage').addEventListener('click', () => {
+        FairytaleAudio.sfxFlip();
+        enterCakeStage(2);
+      });
+
+      document.getElementById('btn-make-wish-sparkle').addEventListener('click', () => {
+        FairytaleAudio.sfxGift();
+        burstParticles(vw * 0.5, vh * 0.4, 48, 'mixed');
+        showToast('✦ Your sweetest wish is rising into the stars ♡');
+        setTimeout(() => enterCakeStage(3), 850);
+      });
+
+      document.getElementById('btn-tap-blow-candles').addEventListener('click', extinguishAllCandles);
+
+      document.getElementById('btn-mic-blow-candles').addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Microphone not available — tap "Blow The Candles"!');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const actxMic = new (window.AudioContext || window.webkitAudioContext)();
+          const source = actxMic.createMediaStreamSource(stream);
+          const analyser = actxMic.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+          const buf = new Uint8Array(analyser.frequencyBinCount);
+          showToast('🎤 Blow gently into your microphone...');
+
+          let ticks = 0;
+          const id = setInterval(() => {
+            analyser.getByteFrequencyData(buf);
+            const avg = buf.reduce((a, b) => a + b, 0) / buf.length;
+            ticks++;
+            if (avg > 52) {
+              clearInterval(id);
+              stream.getTracks().forEach((t) => t.stop());
+              extinguishAllCandles();
+            } else if (ticks > 65) {
+              clearInterval(id);
+              stream.getTracks().forEach((t) => t.stop());
+              showToast('You can also tap "Blow The Candles" anytime!');
+            }
+          }, 120);
+        } catch (err) {
+          showToast('Tap "Blow The Candles" to extinguish the flames!');
+        }
+      });
+
+      document.getElementById('btn-cut-the-cake').addEventListener('click', performCakeCut);
+
+      /* -------------------------------------------------------------------
+         7. SECTION 3 — MINI GAME CARNIVAL (ALL 6 GAMES)
+      ------------------------------------------------------------------- */
+      let currentGameKey = 'catch';
+      let carnivalTimers = [];
+
+      function stopCarnivalTimers() {
+        carnivalTimers.forEach((t) => clearInterval(t));
+        carnivalTimers = [];
+      }
+
+      function rewardCarnival(text) {
+        const box = document.getElementById('carnival-reward-box');
+        const msg = document.getElementById('carnival-reward-msg');
+        if (box && msg) {
+          msg.textContent = text;
+          box.classList.remove('hidden');
+        }
+        FairytaleAudio.sfxCelebrate();
+        burstParticles(vw * 0.5, vh * 0.5, 38, 'hearts');
+      }
+
+      function loadCarnivalGame(key) {
+        currentGameKey = key;
+        stopCarnivalTimers();
+        document.getElementById('carnival-reward-box').classList.add('hidden');
+
+        document.querySelectorAll('.carnival-tab').forEach((tab) => {
+          const g = tab.getAttribute('data-carnival-game');
+          if (g === key) {
+            tab.className = 'carnival-tab py-2 px-2.5 rounded-2xl text-xs font-bold bg-[#ffd166] text-[#221040] transition';
+          } else {
+            tab.className = 'carnival-tab py-2 px-2.5 rounded-2xl text-xs font-semibold bg-white/12 text-[#fffaf5] hover:bg-white/20 transition';
+          }
+        });
+
+        const arena = document.getElementById('carnival-arena');
+        const title = document.getElementById('carnival-game-title');
+        const desc = document.getElementById('carnival-game-desc');
+        const pill = document.getElementById('carnival-score-pill');
+        arena.innerHTML = '';
+
+        if (key === 'catch') {
+          title.textContent = 'Catch the Hearts';
+          desc.textContent = 'Tap 10 falling hearts to collect points!';
+          let pts = 0;
+          pill.textContent = 'Points: 0 / 10';
+
+          const spawnInt = setInterval(() => {
+            if (pts >= 10) return;
+            const hBtn = document.createElement('button');
+            hBtn.type = 'button';
+            hBtn.textContent = ['💖', '💗', '💕', '💝'][Math.floor(Math.random() * 4)];
+            hBtn.className = 'absolute text-2xl sm:text-3xl cursor-pointer p-1 transition-transform active:scale-125';
+            let x = 10 + Math.random() * 80;
+            let y = -10;
+            hBtn.style.left = `${x}%`;
+            hBtn.style.top = `${y}%`;
+
+            hBtn.addEventListener('click', (e) => {
+              if (pts >= 10) return;
+              pts++;
+              pill.textContent = `Points: ${pts} / 10`;
+              FairytaleAudio.sfxHeart();
+              burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 14, 'hearts');
+              hBtn.remove();
+              if (pts >= 10) {
+                clearInterval(spawnInt);
+                rewardCarnival('✦ Reward: 10 Sweet Hearts Collected For Hitasha ♡');
+              }
+            });
+
+            arena.appendChild(hBtn);
+
+            const fallInt = setInterval(() => {
+              y += 2.1;
+              hBtn.style.top = `${y}%`;
+              if (y > 105) {
+                clearInterval(fallInt);
+                hBtn.remove();
+              }
+            }, 45);
+            carnivalTimers.push(fallInt);
+          }, 680);
+          carnivalTimers.push(spawnInt);
+        }
+
+        else if (key === 'pop') {
+          title.textContent = 'Pop the Balloons';
+          desc.textContent = 'Tap 8 balloons to pop them for confetti & sweet notes!';
+          let count = 0;
+          pill.textContent = 'Popped: 0 / 8';
+          const bCols = ['#ffb3d1', '#ffd166', '#e6d6ff', '#d6ecff', '#ff8fab'];
+          const notes = ['Smile ♡', 'Sweet!', 'Yay!', 'Shine!', 'Cute!', 'Joy!', 'Magic!', 'Pop!'];
+
+          for (let i = 0; i < 10; i++) {
+            const bal = document.createElement('button');
+            bal.type = 'button';
+            const col = bCols[i % bCols.length];
+            bal.className = 'absolute w-12 h-14 sm:w-14 sm:h-16 rounded-full flex items-center justify-center text-xs font-bold text-[#221040] shadow-lg cursor-pointer hover:scale-110 transition';
+            bal.style.background = `radial-gradient(circle at 30% 30%, #fffaf5 10%, ${col} 55%)`;
+            bal.style.left = `${8 + (i % 5) * 18}%`;
+            bal.style.top = `${12 + Math.floor(i / 5) * 42}%`;
+            bal.textContent = '♡';
+
+            bal.addEventListener('click', (e) => {
+              if (bal.dataset.popped) return;
+              bal.dataset.popped = '1';
+              count++;
+              pill.textContent = `Popped: ${count} / 8`;
+              FairytaleAudio.sfxPop();
+              burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 18, 'mixed');
+              bal.textContent = notes[count % notes.length];
+              bal.style.opacity = '0.35';
+              if (count >= 8) {
+                rewardCarnival('✦ Reward: Rainbow Balloon Burst For Hitasha ♡');
+              }
+            });
+            arena.appendChild(bal);
+          }
+        }
+
+        else if (key === 'hidden') {
+          title.textContent = 'Find the Hidden Heart';
+          desc.textContent = 'Tap around the dreamy tiles to find the glowing heart!';
+          pill.textContent = 'Status: Searching';
+          const targetIdx = Math.floor(Math.random() * 12);
+          const flora = ['🌸', '🌼', '🦋', '☁️', '🌿', '✨', '🌷', '🌙'];
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-3 sm:grid-cols-4 gap-3 w-full max-w-md';
+
+          for (let i = 0; i < 12; i++) {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'h-20 rounded-2xl bg-white/12 hover:bg-white/22 border border-white/20 flex items-center justify-center text-2xl transition cursor-pointer';
+            cell.textContent = '✦';
+
+            cell.addEventListener('click', (e) => {
+              if (i === targetIdx) {
+                cell.textContent = '💖';
+                cell.className = 'h-20 rounded-2xl bg-[#ffd166]/35 border-2 border-[#ffd166] flex items-center justify-center text-3xl shadow-[0_0_24px_#ffd166]';
+                pill.textContent = 'Status: Found!';
+                rewardCarnival('✦ You Found The Hidden Heart! A Sweet Surprise For You ♡');
+              } else {
+                cell.textContent = flora[i % flora.length];
+                FairytaleAudio.sfxFlip();
+                showToast('Not here yet — keep tapping!');
+              }
+            });
+            grid.appendChild(cell);
+          }
+          arena.appendChild(grid);
+        }
+
+        else if (key === 'match') {
+          title.textContent = 'Heart Matching';
+          desc.textContent = 'Match all 4 pairs of hearts, flowers, stars & butterflies!';
+          pill.textContent = 'Matches: 0 / 4';
+          const items = ['💖', '🌸', '⭐', '🦋'];
+          const cards = [...items, ...items].sort(() => Math.random() - 0.5);
+          let opened = [];
+          let pairs = 0;
+          let busy = false;
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-sm';
+
+          cards.forEach((sym) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'h-20 sm:h-24 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-2xl sm:text-3xl flex items-center justify-center transition cursor-pointer';
+            card.textContent = '♡';
+
+            card.addEventListener('click', () => {
+              if (busy || card.dataset.done || opened.includes(card)) return;
+              card.textContent = sym;
+              card.classList.add('bg-[#ffd6e7]/30', 'border-[#ffd166]');
+              opened.push(card);
+              FairytaleAudio.sfxFlip();
+
+              if (opened.length === 2) {
+                busy = true;
+                const [first, second] = opened;
+                if (first.textContent === second.textContent) {
+                  first.dataset.done = '1';
+                  second.dataset.done = '1';
+                  pairs++;
+                  pill.textContent = `Matches: ${pairs} / 4`;
+                  FairytaleAudio.sfxHeart();
+                  opened = [];
+                  busy = false;
+                  if (pairs === 4) {
+                    rewardCarnival('✦ Every Pair Matched! Pure Birthday Magic ♡');
+                  }
+                } else {
+                  setTimeout(() => {
+                    first.textContent = '♡';
+                    second.textContent = '♡';
+                    first.classList.remove('bg-[#ffd6e7]/30', 'border-[#ffd166]');
+                    second.classList.remove('bg-[#ffd6e7]/30', 'border-[#ffd166]');
+                    opened = [];
+                    busy = false;
+                  }, 650);
+                }
+              }
+            });
+            grid.appendChild(card);
+          });
+          arena.appendChild(grid);
+        }
+
+        else if (key === 'mystery') {
+          title.textContent = 'Mystery Gift';
+          desc.textContent = 'Select a gift box to uncover a sweet surprise!';
+          pill.textContent = 'Pick a Box';
+          const gifts = [
+            '🎁 Warm sunshine & gentle smiles for your day!',
+            '🎀 A golden star wishing you peaceful nights!',
+            '💝 A little spark of joy kept just for you!'
+          ];
+
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-xl';
+
+          gifts.forEach((msg, idx) => {
+            const box = document.createElement('button');
+            box.type = 'button';
+            box.className = 'p-5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 flex flex-col items-center justify-center gap-2 transition cursor-pointer';
+            box.innerHTML = `<span class="text-4xl">🎁</span><span class="text-xs font-bold text-[#ffd166]">Gift Box ${idx + 1}</span>`;
+
+            box.addEventListener('click', (e) => {
+              box.innerHTML = `<span class="text-2xl">✨</span><span class="font-poetic text-lg text-[#fffaf5] text-center">${msg}</span>`;
+              box.classList.add('border-[#ffd166]', 'bg-[#ffd6e7]/20');
+              FairytaleAudio.sfxGift();
+              burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 26, 'mixed');
+              pill.textContent = 'Opened!';
+              rewardCarnival(msg);
+            });
+            row.appendChild(box);
+          });
+          arena.appendChild(row);
+        }
+
+        else if (key === 'stars') {
+          title.textContent = 'Wishing Stars';
+          desc.textContent = 'Tap all 5 glowing stars to reveal little wishes!';
+          let litCount = 0;
+          pill.textContent = 'Stars: 0 / 5';
+
+          const starWishes = [
+            'May gentle smiles greet you every morning.',
+            'May calm & warmth surround you always.',
+            'May small surprises brighten your days.',
+            'May your sweetest hopes bloom softly.',
+            'May you feel cherished & happy today.'
+          ];
+
+          const colWrap = document.createElement('div');
+          colWrap.className = 'flex flex-col items-center gap-4 w-full max-w-lg';
+
+          const starButtons = document.createElement('div');
+          starButtons.className = 'flex flex-wrap justify-center gap-4';
+
+          const wishLine = document.createElement('p');
+          wishLine.className = 'font-poetic italic text-xl sm:text-2xl text-[#ffdf85] text-center min-h-[36px]';
+          wishLine.textContent = 'Tap a glowing star above...';
+
+          starWishes.forEach((w) => {
+            const sb = document.createElement('button');
+            sb.type = 'button';
+            sb.textContent = '✦';
+            sb.className = 'w-12 h-12 rounded-full bg-white/15 hover:bg-[#ffd166]/30 text-2xl text-[#ffd166] flex items-center justify-center transition cursor-pointer';
+
+            sb.addEventListener('click', (e) => {
+              if (!sb.dataset.lit) {
+                sb.dataset.lit = '1';
+                litCount++;
+                pill.textContent = `Stars: ${litCount} / 5`;
+                sb.classList.add('bg-[#ffd166]', 'text-[#221040]', 'scale-110');
+              }
+              wishLine.textContent = `“${w}”`;
+              FairytaleAudio.sfxFlip();
+              burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 16, 'mixed');
+              if (litCount === 5) {
+                rewardCarnival('✦ All 5 Wishing Stars Shining For Hitasha ♡');
+              }
+            });
+            starButtons.appendChild(sb);
+          });
+
+          colWrap.appendChild(starButtons);
+          colWrap.appendChild(wishLine);
+          arena.appendChild(colWrap);
+        }
+      }
+
+      document.querySelectorAll('.carnival-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          loadCarnivalGame(tab.getAttribute('data-carnival-game'));
+        });
+      });
+
+      document.getElementById('carnival-restart-btn').addEventListener('click', () => {
+        loadCarnivalGame(currentGameKey);
+      });
+
+      loadCarnivalGame('catch');
+
+      /* -------------------------------------------------------------------
+         8. SECTION 4 — MAGICAL GIFT ROOM (5 REQUIRED SURPRISE TYPES)
+      ------------------------------------------------------------------- */
+      const roomGifts = [
+        { icon: '😊', label: 'A Little Smile', text: 'Hope this tiny corner of the sky brings a genuine smile to your face.' },
+        { icon: '🌸', label: 'A Little Compliment', text: 'There is a quiet, natural grace in you that makes moments feel lighter.' },
+        { icon: '🤫', label: 'A Little Secret', text: 'Every detail here was imagined with care, hoping you would smile.' },
+        { icon: '🌠', label: 'A Little Wish', text: 'May your days be filled with peace, warmth, and soft happiness.' },
+        { icon: '✨', label: 'A Little Surprise', text: 'Here is a golden sparkle of birthday magic kept just for you ♡' }
+      ];
+
+      const giftBoxesContainer = document.getElementById('gift-room-boxes');
+      roomGifts.forEach((item, idx) => {
+        const boxBtn = document.createElement('button');
+        boxBtn.type = 'button';
+        boxBtn.className = 'glass-panel rounded-3xl p-5 flex flex-col items-center justify-center gap-2.5 hover:scale-[1.04] active:scale-95 transition cursor-pointer border border-white/25';
+        boxBtn.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#ffb3d1] via-[#e6d6ff] to-[#ffd166] flex items-center justify-center text-2xl shadow-md">
+            🎁
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#ffd166]">Gift ${idx + 1}</span>
+          <span class="font-poetic text-lg text-[#fffaf5] text-center leading-tight">${item.label}</span>
+        `;
+
+        boxBtn.addEventListener('click', (e) => {
+          FairytaleAudio.sfxGift();
+          burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 28, 'mixed');
+          document.getElementById('gift-card-icon').textContent = item.icon;
+          document.getElementById('gift-card-label').textContent = item.label;
+          document.getElementById('gift-card-text').textContent = item.text;
+          const card = document.getElementById('gift-room-message-card');
+          card.classList.remove('hidden');
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        giftBoxesContainer.appendChild(boxBtn);
+      });
+
+      /* -------------------------------------------------------------------
+         9. SECTION 5 — THE HEART UNIVERSE INTERACTIONS
+      ------------------------------------------------------------------- */
+      const skyWhisper = document.getElementById('sky-whisper-output');
+
+      document.getElementById('sky-moon-btn').addEventListener('click', (e) => {
+        FairytaleAudio.sfxFlip();
+        burstParticles(e.clientX || vw * 0.8, e.clientY || vh * 0.25, 28, 'mixed');
+        if (skyWhisper) skyWhisper.textContent = '☾ “The moon shines softly tonight for Hitasha’s birthday.”';
+      });
+
+      document.querySelectorAll('.sky-clickable').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (el.getAttribute('data-sky-butterfly') === 'true') {
+            FairytaleAudio.sfxHeart();
+            el.style.transform = 'translate(16px, -20px) scale(1.22)';
+            setTimeout(() => { el.style.transform = ''; }, 650);
+            burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 20, 'hearts');
+            if (skyWhisper) skyWhisper.textContent = '🦋 A tiny butterfly fluttered past leaving golden sparkles.';
+          } else {
+            const msg = el.getAttribute('data-sky-msg') || 'A sweet little note in the sky ♡';
+            FairytaleAudio.sfxFlip();
+            burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 18, 'mixed');
+            if (skyWhisper) skyWhisper.textContent = `✦ ${msg}`;
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         10. SECTION 6 — LITTLE THINGS ABOUT HER (HEART FLIP CARDS)
+      ------------------------------------------------------------------- */
+      const heartCardLines = [
+        'Your smile makes ordinary moments feel special.',
+        'You have a way of making little things feel beautiful.',
+        'Some people are simply impossible to forget.',
+        'May your happiness always be as endless as the stars.'
+      ];
+
+      const aboutCardsContainer = document.getElementById('about-heart-cards');
+      heartCardLines.forEach((line, idx) => {
+        const cardWrap = document.createElement('div');
+        cardWrap.className = 'perspective-1000 h-44 sm:h-48 cursor-pointer';
+        cardWrap.innerHTML = `
+          <div class="transform-style-3d relative w-full h-full">
+            <div class="backface-hidden absolute inset-0 glass-panel rounded-3xl p-5 flex flex-col items-center justify-center text-center border border-white/25">
+              <span class="text-4xl text-[#ff8fab] drop-shadow-[0_0_12px_#ff8fab] mb-2">♥</span>
+              <span class="text-xs uppercase tracking-widest text-[#ffd166] font-semibold">Heart ${idx + 1}</span>
+              <span class="text-xs text-[#fffaf5]/75 mt-1">Tap to flip</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 glass-cream rounded-3xl p-5 flex items-center justify-center text-center border-2 border-[#ffd166]">
+              <p class="font-poetic italic text-xl sm:text-2xl font-semibold text-[#221040] leading-snug">
+                “${line}”
+              </p>
+            </div>
+          </div>
+        `;
+
+        cardWrap.addEventListener('click', (e) => {
+          cardWrap.classList.toggle('card-flipped');
+          FairytaleAudio.sfxFlip();
+          burstParticles(e.clientX || vw / 2, e.clientY || vh / 2, 16, 'hearts');
+        });
+
+        aboutCardsContainer.appendChild(cardWrap);
+      });
+
+      /* -------------------------------------------------------------------
+         11. SECTION 7 — FINAL EMOTIONAL LETTER (CHARACTER-BY-CHARACTER)
+      ------------------------------------------------------------------- */
+      const FINAL_LETTER = `Hey Hitasha... ♡
+
+I honestly don't know how you'll feel after seeing all of this, or whether you'll like it as much as I hoped you would.
+
+But I want you to know that I created every little part of this with all my heart, just for you.
+
+I've been waiting for your birthday for almost two or three months now. And honestly, I think I'm even more excited about your special day than you are.
+
+I've been looking forward to this day for so long, imagining these little surprises and hoping they would bring a genuine smile to your face.
+
+And there's something I've really wanted you to know...
+
+I genuinely like you. More than I can probably explain in words.
+
+You hold a very special place in my heart. Even the simplest thought of you can make an ordinary day feel a little more beautiful.
+
+I don't know what the future holds, and I don't expect anything from you.
+
+I just wanted to make you feel special, even if only for a little moment.
+
+Maybe to someone else, this is just a little website.
+
+But to me, every heart, every animation, every surprise and every little detail is a small piece of my feelings.
+
+I genuinely hope this brings a smile to your face.
+
+Happy Birthday, Hitasha.
+
+May your life always be filled with happiness, beautiful surprises, endless reasons to smile and everything your heart quietly wishes for.
+
+You deserve all the magic in the world.
+
+With all my heart, Happy Birthday. ♡`;
+
+      let typeTimer = null;
+      let charPos = 0;
+
+      function runLetterTyping(showImmediately = false) {
+        clearTimeout(typeTimer);
+        const out = document.getElementById('typed-letter-output');
+        const closing = document.getElementById('final-closing-lines');
+        if (!out) return;
+
+        if (showImmediately) {
+          out.textContent = FINAL_LETTER;
+          charPos = FINAL_LETTER.length;
+          if (closing) closing.classList.remove('hidden');
+          FairytaleAudio.sfxCelebrate();
+          burstParticles(vw * 0.5, vh * 0.5, 65, 'hearts');
+          return;
+        }
+
+        out.textContent = '';
+        charPos = 0;
+        if (closing) closing.classList.add('hidden');
+
+        function stepChar() {
+          if (charPos < FINAL_LETTER.length) {
+            const ch = FINAL_LETTER.charAt(charPos);
+            out.textContent += ch;
+            charPos++;
+            const wait = ch === '\n' ? 95 : (ch === '.' || ch === '♡' ? 65 : 24);
+            typeTimer = setTimeout(stepChar, wait);
+          } else {
+            if (closing) closing.classList.remove('hidden');
+            FairytaleAudio.sfxCelebrate();
+            burstParticles(vw * 0.5, vh * 0.5, 75, 'hearts');
+          }
+        }
+        stepChar();
+      }
+
+      document.getElementById('open-final-letter-btn').addEventListener('click', () => {
+        unlockedAudioByGesture = true;
+        FairytaleAudio.start();
+        FairytaleAudio.sfxGift();
+        burstParticles(vw * 0.5, vh * 0.45, 45, 'hearts');
+        document.getElementById('final-envelope-cover').classList.add('hidden');
+        const bodyWrap = document.getElementById('final-letter-body-wrap');
+        bodyWrap.classList.remove('hidden');
+        bodyWrap.classList.add('flex');
+        runLetterTyping(false);
+      });
+
+      document.getElementById('reveal-full-letter-btn').addEventListener('click', () => {
+        runLetterTyping(true);
+      });
+
+      document.getElementById('replay-typing-btn').addEventListener('click', () => {
+        runLetterTyping(false);
+      });
+
+      document.getElementById('final-heart-burst-btn').addEventListener('click', () => {
+        FairytaleAudio.sfxCelebrate();
+        burstParticles(vw * 0.25, vh * 0.45, 50, 'hearts');
+        burstParticles(vw * 0.75, vh * 0.45, 50, 'hearts');
+        burstParticles(vw * 0.5, vh * 0.35, 65, 'firework');
+        showToast('Happy Birthday, Hitasha ♡');
+      });
+    })();
+  </script>
+</body>
+</html>
